@@ -91,7 +91,7 @@ def validate_hub(path: Path, expected: dict[str, str]) -> None:
         if marker not in text:
             fail(f"Missing {marker!r} in {rel}")
 
-    expected_cards = 5  # Six article routes total, one featured plus five supporting cards
+    expected_cards = 6  # Seven article routes total; one featured plus six supporting cards
     if len(re.findall(r'class="notes-hub-card"', text)) != expected_cards:
         fail(f"Expected {expected_cards} supporting cards in {rel}")
     new_route = "constant-arguments-with-partner/"
@@ -99,6 +99,8 @@ def validate_hub(path: Path, expected: dict[str, str]) -> None:
         fail(f"{rel}: bilingual Article #1 card must exist exactly once")
     if text.count('id="panic-article"') != 1 or "fear-of-another-panic-attack/" not in text:
         fail(f"{rel}: new Article #2 card missing or duplicated")
+    if text.count('id="choose-psychologist"') != 1 or 'choose-online-psychologist/' not in text:
+        fail(f"{rel}: Note 07 card missing or duplicated")
     if len(re.findall(r'class="notes-hub-feature"', text)) != 1:
         fail(f"Expected one featured story in {rel}")
     if "alina-horb-note-first-consultation-v3.webp" not in text:
@@ -139,7 +141,7 @@ def validate_home(path: Path, expected: dict[str, str]) -> None:
         fail(f"Expected one V3.2 Notes section in {rel}")
     if text.count('class="home-note-feature"') != 1:
         fail(f"Expected one homepage featured story in {rel}")
-    expected_entries = 5  # Both homepages advertise all six articles
+    expected_entries = 5  # Homepage intentionally preserves the existing six curated articles; the hub lists all seven
     if text.count('class="home-note-entry"') != expected_entries:
         fail(f"Expected {expected_entries} homepage supporting stories in {rel}")
     new_route = "constant-arguments-with-partner/"

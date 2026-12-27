@@ -18,6 +18,8 @@ ROUTES = [
     "ru/notes/when-coping-stops-helping/index.html",
     "notes/stress-relocation-and-lost-support/index.html",
     "ru/notes/stress-relocation-and-lost-support/index.html",
+    "notes/choose-online-psychologist/index.html",
+    "ru/notes/choose-online-psychologist/index.html",
     "privacy/index.html",
     "ru/privacy/index.html",
 ]

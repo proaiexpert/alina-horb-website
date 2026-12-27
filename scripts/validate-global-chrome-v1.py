@@ -27,7 +27,7 @@ def production_pages() -> list[Path]:
     articles = sorted((ROOT / "notes").glob("*/index.html")) + sorted((ROOT / "ru/notes").glob("*/index.html"))
     pages = fixed + articles
     require(all(path.is_file() for path in pages), "one or more production HTML files are missing")
-    require(len(pages) == 22, f"expected 22 staged HTML files (10 fixed routes + 12 bilingual articles), found {len(pages)}")
+    require(len(pages) == 24, f"expected 24 staged HTML files (10 fixed routes + 14 bilingual articles), found {len(pages)}")
     return pages
 
 
@@ -86,8 +86,11 @@ for path in production_pages():
     is_notes = relative in {"notes/index.html", "ru/notes/index.html"}
     is_article = "/notes/" in relative and not is_notes
     if is_notes or is_article:
-        require('has-editorial-rail' in text, f"{relative}: stable rail grid class missing")
-        require('editorial-rail-placeholder' in text, f"{relative}: stable rail placeholder missing")
+        if "choose-online-psychologist/" in relative:
+            require('class="contents article-toc"' in text and 'class="notes-choice-main"' in text, f"{relative}: dedicated Note 07 article nav missing")
+        else:
+            require('has-editorial-rail' in text, f"{relative}: stable rail grid class missing")
+            require('editorial-rail-placeholder' in text, f"{relative}: stable rail placeholder missing")
         require('site.notes-images.v3.css?v=3.1' in text, f"{relative}: static Notes imagery CSS missing")
 
 nav = (ROOT / "assets/js/site.navigation.v1.js").read_text(encoding="utf-8")
@@ -122,7 +125,7 @@ for token in (
 
 ua_articles = {path.parent.name for path in (ROOT / "notes").glob("*/index.html")}
 ru_articles = {path.parent.name for path in (ROOT / "ru/notes").glob("*/index.html")}
-require(ru_articles == ua_articles and len(ru_articles) == 6,
-        "All six approved routes must have real UA/RU counterparts")
+require(ru_articles == ua_articles and len(ru_articles) == 7,
+        "All seven paired routes must have real UA/RU counterparts")
 
 print("Static global chrome and direct navigation validation passed.")

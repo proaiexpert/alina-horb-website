@@ -31,6 +31,8 @@ ROUTES = [
     ("ru/notes/constant-arguments-with-partner/index.html", f"{BASE}/ru/notes/constant-arguments-with-partner/", f"{BASE}/notes/constant-arguments-with-partner/", f"{BASE}/ru/notes/constant-arguments-with-partner/"),
     ("notes/fear-of-another-panic-attack/index.html", f"{BASE}/notes/fear-of-another-panic-attack/", f"{BASE}/notes/fear-of-another-panic-attack/", f"{BASE}/ru/notes/fear-of-another-panic-attack/"),
     ("ru/notes/fear-of-another-panic-attack/index.html", f"{BASE}/ru/notes/fear-of-another-panic-attack/", f"{BASE}/notes/fear-of-another-panic-attack/", f"{BASE}/ru/notes/fear-of-another-panic-attack/"),
+    ("notes/choose-online-psychologist/index.html", f"{BASE}/notes/choose-online-psychologist/", f"{BASE}/notes/choose-online-psychologist/", f"{BASE}/ru/notes/choose-online-psychologist/"),
+    ("ru/notes/choose-online-psychologist/index.html", f"{BASE}/ru/notes/choose-online-psychologist/", f"{BASE}/notes/choose-online-psychologist/", f"{BASE}/ru/notes/choose-online-psychologist/"),
     ("privacy/index.html", f"{BASE}/privacy/", f"{BASE}/privacy/", f"{BASE}/ru/privacy/"),
     ("ru/privacy/index.html", f"{BASE}/ru/privacy/", f"{BASE}/privacy/", f"{BASE}/ru/privacy/"),
 ]
@@ -99,9 +101,12 @@ for relative, canonical, ua_url, ru_url in ROUTES:
         require(count(r'<meta\s+property="og:image"\s+content="https://alinahorb\.com/[^"]+"\s*/?>', text) == 1, f"{relative}: OG image missing")
         require(count(r'<meta\s+property="og:image:width"\s+content="\d+"\s*/?>', text) == 1, f"{relative}: OG image width missing")
         require(count(r'<meta\s+property="og:image:height"\s+content="\d+"\s*/?>', text) == 1, f"{relative}: OG image height missing")
-        expected_og_mime = ("image/png" if "fear-of-another-panic-attack/" in relative else ("image/jpeg" if "constant-arguments-with-partner/" in relative else "image/webp"))
+        expected_og_mime = ("image/png" if "fear-of-another-panic-attack/" in relative else ("image/jpeg" if "constant-arguments-with-partner/" in relative or "choose-online-psychologist/" in relative else "image/webp"))
         require(f'<meta property="og:image:type" content="{expected_og_mime}">' in text, f"{relative}: OG image MIME mismatch")
-        require('has-editorial-rail' in text and 'editorial-rail-placeholder' in text, f"{relative}: stable article rail geometry missing")
+        if "choose-online-psychologist/" in relative:
+            require('class="contents article-toc"' in text and 'class="notes-choice-main"' in text, f"{relative}: dedicated Note 07 in-page navigation missing")
+        else:
+            require('has-editorial-rail' in text and 'editorial-rail-placeholder' in text, f"{relative}: stable article rail geometry missing")
 
 error_page = ROOT / "404.html"
 require(error_page.is_file(), "404.html missing")
