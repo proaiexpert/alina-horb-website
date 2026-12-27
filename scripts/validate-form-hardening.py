@@ -16,7 +16,8 @@ required = [
     'requestError.status = response.status',
     'error?.name === "AbortError"',
     'statusCode >= 500',
-    'mailtoFallback(payload)',
+    'showContactAlternatives();',
+    'setState("fallback", text.fallback)',
     'providerPayloadFrom(payload)',
     'showSuccessConfirmation();',
     'form.hidden = true;',
@@ -28,13 +29,18 @@ required = [
     'window.turnstile.render',
     'resetTurnstile();',
     'text.verification',
+    'language: locale',
+    'retry.dataset.turnstileRetry',
+    'showVerificationIssue(text.verification)',
+    'form.hidden = false;',
+    '[data-form-unavailable]',
 ]
 
 missing = [needle for needle in required if needle not in js]
 if missing:
     raise SystemExit("Missing form hardening contracts:\n- " + "\n- ".join(missing))
 
-for forbidden in ('source: window.location.href', 'data.get("language")', 'data.get("format")', 'locale, subject'):
+for forbidden in ('source: window.location.href', 'data.get("language")', 'data.get("format")', 'locale, subject', 'window.location.href = `mailto:', 'setState("success", text.success)', '&body='):
     if forbidden in js:
         raise SystemExit(f"Noisy form payload remains: {forbidden}")
 
@@ -51,6 +57,11 @@ for relative in ("index.html", "ru/index.html", "consultations/index.html", "ru/
     html = (ROOT / relative).read_text(encoding="utf-8")
     if 'data-form-success' not in html:
         raise SystemExit(f"{relative}: visible success confirmation missing")
+    if 'method="post" hidden' not in html or 'data-form-unavailable' not in html:
+        raise SystemExit(f"{relative}: form must remain unavailable until protected runtime is ready")
+    confirmation = "Это ещё не подтверждение записи." if relative.startswith("ru/") else "Це ще не підтвердження запису."
+    if confirmation not in html:
+        raise SystemExit(f"{relative}: provider response must not imply confirmed booking")
     if 'name="language"' in html:
         raise SystemExit(f"{relative}: redundant language field remains")
     if html.count('field-required') < 3 or html.count('field-optional') < 4:

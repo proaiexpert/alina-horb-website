@@ -8,6 +8,7 @@ BASE = "https://alinahorb.com"
 PUBLIC_ROBOTS = "index, follow, max-image-preview:large"
 PRIVATE_ROBOTS = "noindex, follow"
 VERSION = "20260717-ux1"
+NAV_CSS_VERSION = "20261227-growth1"
 
 ROUTES = [
     ("index.html", f"{BASE}/", f"{BASE}/", f"{BASE}/ru/"),
@@ -80,7 +81,7 @@ for relative, canonical, ua_url, ru_url in ROUTES:
     require("financialstreamllc@gmail.com" not in text and "alinahorb1991@gmail.com" not in text, f"{relative}: legacy Gmail found")
 
     require(f'{asset}css/site.global-chrome.v1.css?v={VERSION}' in text, f"{relative}: direct global chrome CSS missing")
-    require(f'{asset}css/site.navigation.v1.css?v={VERSION}' in text, f"{relative}: direct navigation CSS missing")
+    require(f'{asset}css/site.navigation.v1.css?v={NAV_CSS_VERSION}' in text, f"{relative}: direct navigation CSS missing")
     require(f'{asset}js/site.navigation.v1.js?v={VERSION}' in text, f"{relative}: direct navigation JS missing")
     require("site.global-chrome.v1.js" not in text, f"{relative}: runtime chrome renderer remains")
     require("site.chrome.v3.js" not in text, f"{relative}: utility mutation runtime remains")

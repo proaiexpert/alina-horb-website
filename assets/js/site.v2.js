@@ -7,10 +7,12 @@
     uk: {
       subject: "Звернення через сайт Аліни Горб",
       loading: "Надсилаємо звернення…",
-      success: "Звернення підготовлено. Відкриваємо поштову програму.",
-      sent: "Звернення надіслано.",
-      fallback: "Сервіс форми тимчасово недоступний. Відкриваємо поштову програму, щоб звернення не втратилося.",
-      error: "Не вдалося надіслати звернення. Перевірте дані або напишіть на email.",
+      fallbackContact: "Можна повторити спробу або самостійно написати через інший канал. Вміст форми не передається до пошти чи месенджера.",
+      emailAction: "Написати на email",
+      telegramAction: "Написати в Telegram",
+      sent: "Звернення прийнято формою.",
+      fallback: "Не вдалося підтвердити отримання звернення. Ваші дані залишилися у формі. Якщо відповіді не буде, спробуйте ще раз або інший спосіб зв’язку.",
+      error: "Не вдалося надіслати звернення. Перевірте дані, повторіть перевірку безпеки або скористайтеся іншим способом зв’язку.",
       invalid: "Перевірте, будь ласка, обов’язкові поля.",
       blocked: "Не вдалося надіслати форму. Зачекайте кілька секунд і спробуйте ще раз.",
       submit: "Надіслати звернення",
@@ -19,10 +21,12 @@
     ru: {
       subject: "Обращение через сайт Алины Горб",
       loading: "Отправляем обращение…",
-      success: "Обращение подготовлено. Открываем почтовую программу.",
-      sent: "Обращение отправлено.",
-      fallback: "Сервис формы временно недоступен. Открываем почтовую программу, чтобы обращение не потерялось.",
-      error: "Не удалось отправить обращение. Проверьте данные или напишите на email.",
+      fallbackContact: "Можно повторить попытку или самостоятельно написать через другой канал. Содержимое формы не передаётся в почту или мессенджер.",
+      emailAction: "Написать на email",
+      telegramAction: "Написать в Telegram",
+      sent: "Форма приняла обращение.",
+      fallback: "Не удалось подтвердить получение обращения. Ваши данные остались в форме. Если ответа не будет, попробуйте ещё раз или другой способ связи.",
+      error: "Не удалось отправить обращение. Проверьте данные, повторите проверку безопасности или воспользуйтесь другим способом связи.",
       invalid: "Проверьте, пожалуйста, обязательные поля.",
       blocked: "Не удалось отправить форму. Подождите несколько секунд и попробуйте ещё раз.",
       submit: "Отправить обращение",
@@ -105,20 +109,35 @@
       return provider;
     };
 
-    const mailtoFallback = (payload) => {
-      const fields = text.fields;
-      const body = [
-        `${fields.name}: ${payload.name}`,
-        `${fields.reply}: ${payload.reply}`,
-        payload.channel ? `${fields.channel}: ${payload.channel}` : null,
-        payload.service ? `${fields.service}: ${payload.service}` : null,
-        payload.timezone ? `${fields.timezone}: ${payload.timezone}` : null,
-        payload.availability ? `${fields.availability}: ${payload.availability}` : null,
-        "", `${fields.message}:`, payload.message
-      ].filter((line) => line !== null).join("\n");
-      const email = String(config.email || "hello@alinahorb.com").trim();
-      setState("success", text.success);
-      window.location.href = `mailto:${email}?subject=${encodeURIComponent(text.subject)}&body=${encodeURIComponent(body)}`;
+    const showContactAlternatives = () => {
+      let alternatives = form.querySelector("[data-form-alternatives]");
+      if (!alternatives) {
+        alternatives = document.createElement("div");
+        alternatives.dataset.formAlternatives = "";
+        alternatives.className = "form-alternatives";
+        const copy = document.createElement("p");
+        copy.textContent = text.fallbackContact;
+        alternatives.appendChild(copy);
+        const email = document.createElement("a");
+        email.href = `mailto:${String(config.email || "hello@alinahorb.com").trim()}`;
+        email.textContent = text.emailAction;
+        alternatives.appendChild(email);
+        const username = String(config.telegramUsername || "").trim().replace(/^@/, "");
+        if (username) {
+          const telegram = document.createElement("a");
+          telegram.href = `https://t.me/${username}`;
+          telegram.target = "_blank";
+          telegram.rel = "noopener noreferrer";
+          telegram.textContent = text.telegramAction;
+          alternatives.appendChild(telegram);
+        }
+        form.appendChild(alternatives);
+      }
+      alternatives.hidden = false;
+    };
+    const showFallback = () => {
+      setState("fallback", text.fallback);
+      showContactAlternatives();
     };
 
     const showSuccessConfirmation = () => {
@@ -150,7 +169,7 @@
       submitting = true;
       setState("loading", text.loading);
       if (!endpoint || config.formMode === "mailto") {
-        window.setTimeout(() => { submitting = false; mailtoFallback(payload); }, reducedMotion ? 0 : 240);
+        submitting = false; showFallback();
         return;
       }
       const controller = new AbortController();
@@ -169,10 +188,13 @@
         console.error("Contact form submission failed", error);
         const statusCode = Number(error?.status || 0);
         const recoverable = error?.name === "AbortError" || statusCode === 0 || statusCode >= 500;
-        if (recoverable) { setState("error", text.fallback); window.setTimeout(() => mailtoFallback(payload), reducedMotion ? 0 : 360); }
-        else setState("error", text.error);
+        if (recoverable) showFallback();
+        else { setState("error", text.error); showContactAlternatives(); }
       } finally { window.clearTimeout(timeoutId); submitting = false; }
     });
+    form.hidden = false;
+    const unavailable = form.parentElement?.querySelector("[data-form-unavailable]");
+    if (unavailable) unavailable.hidden = true;
   };
 
   const initMobileBookingCta = () => {

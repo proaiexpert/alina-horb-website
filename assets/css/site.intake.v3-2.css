@@ -104,3 +104,43 @@
   font-size: 15px;
   line-height: 1.75;
 }
+
+/* Error recovery is an explicit contact choice, not a successful submission. */
+.form-runtime-unavailable,
+.form-alternatives {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+.form-alternatives {
+  grid-column: 1 / -1;
+  padding: 12px 14px;
+  border: 1px solid var(--line-strong);
+}
+.form-alternatives p { margin: 0 0 4px; }
+.form-alternatives a,
+.form-turnstile-retry {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-inline-end: 16px;
+  color: var(--terracotta-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 14px;
+}
+.form-turnstile { grid-column: 1 / -1; min-width: 0; }
+.form-turnstile-retry {
+  font-family: inherit;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+.form-turnstile-retry:focus-visible,
+.form-alternatives a:focus-visible {
+  outline: 2px solid var(--terracotta-dark);
+  outline-offset: 3px;
+}
+.form-status[data-state="verification"],
+.form-status[data-state="fallback"] { color: #9e352b; }

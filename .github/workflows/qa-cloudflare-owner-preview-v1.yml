@@ -113,6 +113,9 @@ jobs:
 
   cloudflare-live-signature-qa:
     name: live-pages-sha-noindex-visual
+    # This fixed Pages host is deployed only from the dedicated preview branch.
+    # Every other relevant PR still runs the isolated exact-candidate QA above.
+    if: ${{ github.event_name == 'push' || github.event.pull_request.head.ref == 'agent/alina-article02-bilingual-premium-v21-r1' }}
     needs: isolated-preview-preflight
     runs-on: ubuntu-latest
     timeout-minutes: 16

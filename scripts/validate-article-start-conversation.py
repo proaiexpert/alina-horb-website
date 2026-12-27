@@ -6,6 +6,7 @@ from __future__ import annotations
 import html
 import json
 import re
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,14 +18,14 @@ PAGES = {
         "lang": "uk",
         "canonical": "https://alinahorb.com/notes/how-to-start-the-conversation/",
         "alternate": "https://alinahorb.com/ru/notes/how-to-start-the-conversation/",
-        "title": "Як почати розмову, коли важко сформулювати запит",
+        "title": "З чого почати розмову з психологом: приклади фраз",
         "privacy": "../../privacy/",
     },
     ROOT / "ru/notes/how-to-start-the-conversation/index.html": {
         "lang": "ru",
         "canonical": "https://alinahorb.com/ru/notes/how-to-start-the-conversation/",
         "alternate": "https://alinahorb.com/notes/how-to-start-the-conversation/",
-        "title": "Как начать разговор, когда трудно сформулировать запрос",
+        "title": "С чего начать разговор с психологом: примеры фраз",
         "privacy": "../../privacy/",
     },
 }
@@ -136,8 +137,14 @@ def validate_page(path: Path, expected: dict[str, str]) -> None:
     article = next(item for item in graph if item.get("@type") == "Article")
     if article.get("datePublished") != "2026-07-14":
         fail(f"Unexpected datePublished in {rel}")
-    if article.get("dateModified") != "2026-07-15":
-        fail(f"Unexpected dateModified in {rel}")
+    try:
+        modified = date.fromisoformat(article.get("dateModified", ""))
+        published = date.fromisoformat(article["datePublished"])
+    except (ValueError, TypeError, KeyError):
+        fail(f"Invalid modification date in {rel}")
+    visible_dates = re.findall(r'<time datetime="([^"]+)">', text)
+    if modified < published or len(visible_dates) < 2 or visible_dates[0] != published.isoformat() or visible_dates[1] != modified.isoformat():
+        fail(f"Article dates must match the visible publication and revision dates in {rel}")
     if article.get("inLanguage") != expected["lang"]:
         fail(f"Wrong structured-data language in {rel}")
     author = article.get("author")
