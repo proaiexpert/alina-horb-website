@@ -27,6 +27,7 @@ ROUTES = [
     "/notes/how-to-start-the-conversation/", "/ru/notes/how-to-start-the-conversation/",
     "/notes/when-coping-stops-helping/", "/ru/notes/when-coping-stops-helping/",
     "/notes/stress-relocation-and-lost-support/", "/ru/notes/stress-relocation-and-lost-support/",
+    "/notes/choose-online-psychologist/", "/ru/notes/choose-online-psychologist/",
     "/privacy/", "/ru/privacy/",
 ]
 NOINDEX_ROUTES = {"/privacy/", "/ru/privacy/"}

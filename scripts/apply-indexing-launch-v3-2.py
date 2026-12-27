@@ -10,6 +10,7 @@ INDEXABLE = [
     "notes/how-to-start-the-conversation/index.html", "ru/notes/how-to-start-the-conversation/index.html",
     "notes/when-coping-stops-helping/index.html", "ru/notes/when-coping-stops-helping/index.html",
     "notes/stress-relocation-and-lost-support/index.html", "ru/notes/stress-relocation-and-lost-support/index.html",
+    "notes/choose-online-psychologist/index.html", "ru/notes/choose-online-psychologist/index.html",
 ]
 PRIVATE = ["privacy/index.html", "ru/privacy/index.html"]
 SOURCE = '<meta name="robots" content="noindex, nofollow">'

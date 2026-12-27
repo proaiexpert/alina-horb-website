@@ -50,8 +50,8 @@ ua_articles = {path.parent.name: path for path in (ROOT / "notes").glob("*/index
 ru_articles = {path.parent.name: path for path in (ROOT / "ru/notes").glob("*/index.html")}
 require(ua_articles, "no UA articles found")
 require(set(ua_articles) == set(ru_articles), "All article routes must have real UA/RU pairs")
-require(set(ru_articles) == set(ua_articles) and len(ru_articles) == 6,
-        "All six UA/RU article pairs must be mirrored")
+require(set(ru_articles) == set(ua_articles) and len(ru_articles) == 7,
+        "All seven UA/RU article pairs must be mirrored")
 
 for slug in sorted(ru_articles):
     for is_ru, path in ((False, ua_articles[slug]), (True, ru_articles[slug])):

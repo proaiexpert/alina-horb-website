@@ -26,6 +26,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Require explicit Note 07 approval and finalized metadata
+        run: python3 scripts/validate-note07-release-gate.py
+
       - name: Build static Notes imagery
         run: |
           python3 scripts/apply-notes-images-v3-1.py

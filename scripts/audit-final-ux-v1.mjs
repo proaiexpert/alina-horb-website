@@ -25,6 +25,8 @@ const routes = [
   "/ru/notes/when-coping-stops-helping/",
   "/notes/stress-relocation-and-lost-support/",
   "/ru/notes/stress-relocation-and-lost-support/",
+  "/notes/choose-online-psychologist/",
+  "/ru/notes/choose-online-psychologist/",
   "/privacy/",
   "/ru/privacy/"
 ];

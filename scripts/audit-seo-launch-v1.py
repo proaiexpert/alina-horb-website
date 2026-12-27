@@ -44,6 +44,8 @@ ROUTES = [
     ('/ru/notes/constant-arguments-with-partner/', 'ru/notes/constant-arguments-with-partner/index.html', 'ru', True),
     ('/notes/fear-of-another-panic-attack/', 'notes/fear-of-another-panic-attack/index.html', 'uk', True),
     ('/ru/notes/fear-of-another-panic-attack/', 'ru/notes/fear-of-another-panic-attack/index.html', 'ru', True),
+    ('/notes/choose-online-psychologist/', 'notes/choose-online-psychologist/index.html', 'uk', True),
+    ('/ru/notes/choose-online-psychologist/', 'ru/notes/choose-online-psychologist/index.html', 'ru', True),
     ('/privacy/', 'privacy/index.html', 'uk', False),
     ('/ru/privacy/', 'ru/privacy/index.html', 'ru', False),
 ]
@@ -342,7 +344,10 @@ def main() -> int:
                 add(critical, 'article-schema', 'Unapproved UA draft must not claim publication date', relative)
             author = article.get('author')
             expected_author_url = f'{BASE}/ru/about/' if language == 'ru' else f'{BASE}/about/'
-            if not isinstance(author, dict) or author.get('@type') != 'Person' or author.get('@id') != PERSON_ID or author.get('url') != expected_author_url:
+            if route.endswith('/choose-online-psychologist/') and isinstance(author, dict) and author.get('@type') == 'Organization':
+                if (author.get('name') not in {'Редакція alinahorb.com','Редакция alinahorb.com'} or author.get('url') != BASE + '/' or not any(n.get('@type') == 'WebPage' and n.get('reviewedBy') == {'@id': PERSON_ID} for n in nodes)):
+                    add(critical, 'article-schema', 'Note 07 editorial author and confirmed professional reviewer are required', relative)
+            elif not isinstance(author, dict) or author.get('@type') != 'Person' or author.get('@id') != PERSON_ID or author.get('url') != expected_author_url:
                 add(critical, 'article-schema', 'Article author must reference canonical Person and localized ProfilePage URL', relative)
             person = next((node for node in nodes if node.get('@type') == 'Person' and node.get('@id') == PERSON_ID), None)
             if not person or not person.get('name') or person.get('url') != PERSON_URL or person.get('mainEntityOfPage') != expected_author_url:
@@ -350,7 +355,7 @@ def main() -> int:
 
         if route in NOTES_HUB_ROUTES:
             item_list = next((node for node in nodes if node.get('@type') == 'ItemList'), None)
-            expected_items = 6  # Both language hubs carry six real article routes
+            expected_items = 7  # Seven real bilingual articles
             if not item_list or item_list.get('numberOfItems') != expected_items or len(item_list.get('itemListElement', [])) != expected_items:
                 add(critical, 'collection-schema', f'Notes ItemList must contain exactly {expected_items} articles', relative)
 

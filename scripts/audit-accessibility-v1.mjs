@@ -29,6 +29,8 @@ const routes = [
   "/ru/notes/constant-arguments-with-partner/",
   "/notes/fear-of-another-panic-attack/",
   "/ru/notes/fear-of-another-panic-attack/",
+  "/notes/choose-online-psychologist/",
+  "/ru/notes/choose-online-psychologist/",
   "/privacy/",
   "/ru/privacy/",
   "/404.html"
