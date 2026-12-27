@@ -11,7 +11,8 @@ required = (
     '"Accept": "application/json"',
     'signal: controller.signal',
     'statusCode >= 500',
-    'mailtoFallback(payload)',
+    'showContactAlternatives();',
+    'setState("fallback", text.fallback)',
 )
 missing = [needle for needle in required if needle not in text]
 if missing:

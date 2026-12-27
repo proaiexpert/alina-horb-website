@@ -9,7 +9,7 @@ const cases = [
     name: "Тестове ім’я",
     reply: "test@example.com",
     message: "Тестове звернення без надсилання до Formspree.",
-    success: "Дякуємо. Повідомлення отримано.",
+    success: "Дякуємо. Звернення прийнято формою.",
     requiredKeys: ["subject", "Ім’я", "Контакт", "Повідомлення"],
     forbiddenKeys: ["Мова", "locale", "source", "consent", "Формат"],
   },
@@ -19,7 +19,7 @@ const cases = [
     name: "Тестовое имя",
     reply: "@test_contact",
     message: "Тестовое обращение без отправки в Formspree.",
-    success: "Спасибо. Сообщение получено.",
+    success: "Спасибо. Форма приняла обращение.",
     requiredKeys: ["subject", "Имя", "Контакт", "Сообщение", "Удобное время"],
     forbiddenKeys: ["Язык", "locale", "source", "consent", "Формат"],
     availability: "Будни после 18:00",
@@ -60,7 +60,14 @@ try {
     await form.locator('[name="name"]').fill(testCase.name);
     await form.locator('[name="reply"]').fill(testCase.reply);
     await form.locator('[name="message"]').fill(testCase.message);
-    if (testCase.availability) await form.locator('[name="availability"]').fill(testCase.availability);
+    if (testCase.availability) {
+      const optional = form.locator('[name="availability"]');
+      const disclosure = optional.locator("xpath=ancestor::details[1]");
+      if (await disclosure.count() && await disclosure.getAttribute("open") === null) {
+        await disclosure.locator("summary").first().click();
+      }
+      await optional.fill(testCase.availability);
+    }
     await form.locator('[name="consent"]').check();
 
     // The anti-bot timer deliberately rejects unrealistically fast submissions.

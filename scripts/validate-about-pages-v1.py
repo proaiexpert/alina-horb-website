@@ -12,7 +12,7 @@ PAGES = {
         "canonical": "https://alinahorb.com/about/",
         "alternate": "https://alinahorb.com/ru/about/",
         "title": "Про Аліну Горб — освіта, досвід і підхід психолога",
-        "h1": "Психологічна підтримка,",
+        "h1": "Аліна Горб — психолог",
         "person": "Аліна Горб",
         "degree": "Магістр психології",
         "practice": "Практика з 2016 року",
@@ -24,7 +24,7 @@ PAGES = {
         "canonical": "https://alinahorb.com/ru/about/",
         "alternate": "https://alinahorb.com/about/",
         "title": "Об Алине Горб — образование, опыт и подход психолога",
-        "h1": "Психологическая поддержка,",
+        "h1": "Алина Горб — психолог",
         "person": "Алина Горб",
         "degree": "Магистр психологии",
         "practice": "Практика с 2016 года",
@@ -72,7 +72,7 @@ for relative, expected in PAGES.items():
     require(expected["og"] in text, f"{relative}: localized OG image missing")
     require('"@type": "ProfilePage"' in text, f"{relative}: ProfilePage schema missing")
     require('"dateCreated": "2026-07-16T23:26:30Z"' in text, f"{relative}: ProfilePage dateCreated missing")
-    require('"dateModified": "2026-07-17T17:55:40Z"' in text, f"{relative}: ProfilePage dateModified missing")
+    require('"dateModified": "2026-12-27T22:23:01Z"' in text, f"{relative}: ProfilePage dateModified missing")
     require('"@type": "Person"' in text, f"{relative}: Person schema missing")
     require(f'"mainEntityOfPage": "{expected["canonical"]}"' in text, f"{relative}: Person profile-page link mismatch")
     require('"@type": "BreadcrumbList"' in text, f"{relative}: BreadcrumbList schema missing")

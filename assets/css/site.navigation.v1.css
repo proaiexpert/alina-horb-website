@@ -612,3 +612,100 @@
     transition: none !important;
   }
 }
+
+/* P0 editorial safety: readable Cyrillic article titles, never over the image. */
+.article-template-v32 .article-hero-copy {
+  min-width: 0;
+  container-type: inline-size;
+}
+.article-template-v32 .article-hero-copy h1 {
+  box-sizing: border-box;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+.article-template-v32:not([data-note="conflict"]):not([data-note="panic"]) .article-hero-copy h1 {
+  font-size: clamp(40px, 5vw, 72px);
+  font-size: clamp(38px, 14cqi, 76px);
+  line-height: 1.02;
+}
+
+/* Service facts and the sole existing hero booking action precede the image
+   on a narrow screen. The desktop portrait / copy composition is retained. */
+.hero-service-facts { display: none; }
+@media (max-width: 900px) {
+  .hero .hero-layout:has(.hero-service-facts) {
+    grid-template-areas: "heading" "body" "portrait";
+    gap: 18px;
+  }
+  .hero .hero-layout:has(.hero-service-facts) .hero-heading,
+  .hero .hero-layout:has(.hero-service-facts) .hero-body {
+    opacity: 1;
+    transform: none;
+  }
+  .hero .hero-layout:has(.hero-service-facts) h1 {
+    font-size: clamp(38px, 10.4vw, 60px);
+    line-height: 1.02;
+    overflow-wrap: anywhere;
+  }
+  .hero .hero-layout:has(.hero-service-facts) .hero-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .hero-service-facts > span { display: block; }
+  .hero-service-price { white-space: nowrap; }
+  .hero-service-facts {
+    display: block;
+    margin: 0;
+    color: var(--sage-deep);
+    font-size: 14px;
+    line-height: 1.55;
+    font-weight: 600;
+  }
+  .hero .hero-layout:has(.hero-service-facts) .hero-actions {
+    order: 1;
+    gap: 10px;
+  }
+  .hero .hero-layout:has(.hero-service-facts) .hero-intro {
+    order: 2;
+    margin: 0;
+  }
+  .hero .hero-layout:has(.hero-service-facts) .hero-portrait {
+    width: min(76vw, 380px);
+  }
+}
+
+/* Existing 320px masthead overflow: avoid reserving a third empty track when
+   the desktop nav is hidden, and preserve full 44px touch targets. */
+@media (max-width: 359px) {
+  .site-header--canonical .header-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .site-header--canonical .brand { width: min(126px, 100%); }
+  .site-header--canonical .header-tools { grid-column: 2; }
+}
+
+/* On short landscape screens, split the calm portrait and booking copy.
+   The CTA remains in the first view; vertical scrolling remains native. */
+@media (min-width: 641px) and (max-width: 900px) and (orientation: landscape) {
+  .hero:has(.hero-service-facts) { padding-block: 20px 30px; }
+  .hero .hero-layout:has(.hero-service-facts) {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, .7fr);
+    grid-template-areas: "heading portrait" "body portrait";
+    align-items: start;
+    gap: 12px 24px;
+  }
+  .hero .hero-layout:has(.hero-service-facts) h1 {
+    font-size: clamp(30px, 4.2vw, 42px);
+  }
+  .hero .hero-layout:has(.hero-service-facts) .hero-portrait {
+    width: min(100%, 300px);
+    max-height: 64svh;
+    align-self: start;
+  }
+  .hero .hero-layout:has(.hero-service-facts) .hero-portrait img { object-position: center top; }
+  .hero .hero-layout:has(.hero-service-facts) .hero-body { gap: 8px; }
+  .hero .hero-layout:has(.hero-service-facts) .hero-actions { flex-direction: column; align-items: flex-start; }
+}

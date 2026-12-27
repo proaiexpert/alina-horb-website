@@ -3,6 +3,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VERSION = "20260717-ux1"
+NAV_CSS_VERSION = "20261227-growth1"
 
 
 def require(condition: bool, message: str) -> None:
@@ -63,7 +64,7 @@ for path in production_pages():
         require(token in text, f"{relative}: footer token missing: {token}")
 
     global_css = f'{asset}css/site.global-chrome.v1.css?v={VERSION}'
-    nav_css = f'{asset}css/site.navigation.v1.css?v={VERSION}'
+    nav_css = f'{asset}css/site.navigation.v1.css?v={NAV_CSS_VERSION}'
     nav_js = f'{asset}js/site.navigation.v1.js?v={VERSION}'
     require(text.count(global_css) == 1, f"{relative}: global chrome CSS missing or duplicated")
     require(text.count(nav_css) == 1, f"{relative}: navigation CSS missing or duplicated")
